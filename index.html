@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KRS Key System</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: #eee;
+      text-align: center;
+      padding: 50px;
+    }
+    .card {
+      background: #222;
+      padding: 30px;
+      border-radius: 10px;
+      display: inline-block;
+      box-shadow: 0 0 10px rgba(0,0,0,0.8);
+    }
+    input {
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      margin-top: 15px;
+      width: 200px;
+      text-align: center;
+    }
+    button {
+      padding: 10px 20px;
+      margin-top: 10px;
+      background-color: #00aa00;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    #status {
+      margin-top: 20px;
+      font-weight: bold;
+    }
+    .hidden {
+      display: none;
+    }
+    .success {
+      color: #0f0;
+    }
+    .error {
+      color: #f33;
+    }
+    #secretPhrase {
+      margin-top: 15px;
+      font-size: 1.5em;
+      font-weight: bold;
+      color: #ffcc00;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>KRS Key System</h1>
+    <p>Enter system access key:</p>
+    <input type="password" id="keyInput" placeholder="Enter key" />
+    <br />
+    <button onclick="activateSystem()">Unlock</button>
+    <p id="status" class="error hidden"></p>
+  </div>
+
+  <div class="card hidden" id="activatedCard" style="margin-top: 30px;">
+    <h2>✅ SYSTEM ACTIVATED</h2>
+    <p>Welcome to the KRS operational dashboard.</p>
+    <p>Status: <strong style="color: #0f0;">ONLINE</strong></p>
+    <p id="secretPhrase">VITHEBEST</p>
+  </div>
+
+  <script>
+    const correctKey = "88690";
+
+    function activateSystem() {
+      const userKey = document.getElementById("keyInput").value;
+      const status = document.getElementById("status");
+      const activatedCard = document.getElementById("activatedCard");
+
+      if (userKey === correctKey) {
+        status.textContent = "";
+        status.classList.add("hidden");
+        activatedCard.classList.remove("hidden");
+      } else {
+        status.textContent = "❌ Incorrect key. Access denied.";
+        status.classList.remove("hidden");
+        status.classList.remove("success");
+        status.classList.add("error");
+      }
+    }
+  </script>
+
+</body>
+</html>
